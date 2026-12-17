@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#090b1a" />
+  <title>百球狂彈消方塊 — Ballz Bounce</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div class="hud-left">
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode-pill active" type="button" data-mode="zen">🧘 百球舒壓</button>
+          <button class="mode-pill" type="button" data-mode="classic">🎯 經典</button>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-lbl">回合</span>
+          <strong id="roundVal">1</strong>
+        </div>
+        <div class="stat-box accent">
+          <span class="stat-lbl">球數</span>
+          <strong id="ballVal">50</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-lbl" id="bestLbl">破壞數</span>
+          <strong id="bestVal">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-tools">
+        <button id="btnMusic" class="icon-btn" type="button" title="背景音樂" aria-label="背景音樂">🎵</button>
+        <button id="btnSfx" class="icon-btn" type="button" title="音效" aria-label="音效">🔊</button>
+        <button id="btnReset" class="icon-btn" type="button" title="重新開始" aria-label="重新開始">↺</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="stage-box">
+        <canvas id="gameCanvas" aria-label="百球狂彈消方塊"></canvas>
+
+        <!-- Floating Controls While Balls Are Flying -->
+        <div id="flightBar" class="flight-bar hidden">
+          <button id="btnFast" class="flight-pill" type="button">⏩ 加速 2×</button>
+          <button id="btnRecall" class="flight-pill recall" type="button">⬇️ 立即收回</button>
+        </div>
+
+        <!-- Game Over Overlay (Classic Mode only) -->
+        <div id="overOverlay" class="overlay hidden">
+          <div class="modal-card">
+            <div class="modal-tag">CLASSIC RUN OVER</div>
+            <h2 class="modal-title">方塊已觸底！</h2>
+            <div class="result-grid">
+              <div><span>到達回合</span><strong id="overRound">1</strong></div>
+              <div><span>最高紀錄</span><strong id="overBest">1</strong></div>
+            </div>
+            <button id="btnPlayAgain" class="primary-btn" type="button">▶ 再來一局</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="tip-bar">
+      <span id="tipText">拖曳瞄準放開即連射・🟢 +1 球 ｜ ⚡ 整排雷射 ｜ 💥 炸彈連鎖</span>
+    </footer>
+  </div>
+
+  <script src="./audio.js?v=1"></script>
+  <script src="./game.js?v=1"></script>
+</body>
+</html>
